@@ -7,3 +7,213 @@
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
 }
+
+/* Premium Developer Portfolio Aesthetics */
+
+.body-glow-container {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* Central glowing orb floating animation */
+@keyframes float-orb-top {
+  0% {
+    transform: translate(-50%, -100px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-45%, -60px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -100px) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float-orb-bottom {
+  0% {
+    transform: translate(-50%, 100px) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-55%, 60px) scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, 100px) scale(1);
+    opacity: 0.6;
+  }
+}
+
+.glowing-orb {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.15) 0%, rgba(129, 140, 248, 0.05) 50%, rgba(3, 0, 20, 0) 70%);
+  top: 0;
+  left: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-orb-top 12s ease-in-out infinite;
+}
+
+.glowing-orb-bottom {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(167, 139, 250, 0.03) 50%, rgba(3, 0, 20, 0) 70%);
+  bottom: 0;
+  left: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-orb-bottom 16s ease-in-out infinite;
+}
+
+/* High specificity text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 10%, #c084fc 60%, #ec4899 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  font-weight: 800 !important;
+  display: inline-block;
+}
+
+/* Glassmorphism Cards with top laser glowing line */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(19, 26, 43, 0.5) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.35);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c084fc, #ec4899, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-6px) scale(1.01) !important;
+  border-color: rgba(192, 132, 252, 0.3) !important;
+  box-shadow: 0 20px 50px 0 rgba(192, 132, 252, 0.1);
+  background: rgba(19, 26, 43, 0.65) !important;
+}
+
+.glass-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Premium Interactive Grid Items */
+.premium-grid-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(19, 26, 43, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.premium-grid-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #10b981, #c084fc, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-grid-card:hover {
+  transform: translateY(-5px) scale(1.02) !important;
+  border-color: rgba(192, 132, 252, 0.25) !important;
+  background: rgba(19, 26, 43, 0.55) !important;
+  box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.25);
+}
+
+.premium-grid-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Buttons Hover Glow and Scale */
+.premium-btn {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  cursor: pointer;
+}
+
+.premium-btn:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  border-color: rgba(192, 132, 252, 0.4) !important;
+  box-shadow: 0 0 25px rgba(192, 132, 252, 0.3);
+  background: rgba(34, 49, 77, 0.95) !important;
+}
+
+.premium-btn-green {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border: 1px solid rgba(16, 185, 129, 0.15) !important;
+  cursor: pointer;
+}
+
+.premium-btn-green:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.15) !important;
+}
+
+.premium-btn-blue {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border: 1px solid rgba(192, 132, 252, 0.15) !important;
+  cursor: pointer;
+}
+
+.premium-btn-blue:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  border-color: rgba(192, 132, 252, 0.5) !important;
+  box-shadow: 0 0 25px rgba(192, 132, 252, 0.3);
+  background: rgba(192, 132, 252, 0.15) !important;
+}
+
+/* Tech badge glow */
+.premium-badge {
+  border: 1px solid rgba(192, 132, 252, 0.2) !important;
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.08);
+  background: rgba(10, 6, 36, 0.6) !important;
+  transition: all 0.3s ease !important;
+}
+
+.premium-badge:hover {
+  transform: scale(1.05) !important;
+  border-color: rgba(192, 132, 252, 0.4) !important;
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.25);
+}
+
+/* Timeline animations */
+.timeline-card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.timeline-card-hover:hover {
+  border-color: rgba(192, 132, 252, 0.3) !important;
+  transform: translateX(6px) translateY(-2px) !important;
+  box-shadow: 0 15px 35px 0 rgba(192, 132, 252, 0.08);
+}
+
+
